@@ -39,7 +39,7 @@ Add a custom connector with the URL `https://nolliworks.com/mcp`. The skill can 
 | `get_item_history` | One item's history: each change, newest first, with what each field was and became, who changed it and when, and the source and quote an inbox card read it from. Read only: nothing is restored from it |
 | `describe_ontology` | The types, props, vocabularies and edges the database enforces |
 | `why`, `impact` | The reasons behind a node; what rests on it |
-| `stage_status` | Live stage, gate checks and findings |
+| `stage_status` | Live stage, gate checks and findings (each with its item and reason) |
 | `enquiry_pipeline` | The enquiries funnel: its stages by name, its leads, how long each has waited, and one lead's history |
 | `hold_enquiry` | Put a lead on hold with why, or take it off |
 | `import_enquiries` | Bring leads across with the dates they really had, live or historic, with the stages they went through, their contacts and how they heard (owners and admins) |
