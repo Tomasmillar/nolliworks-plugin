@@ -5,4 +5,4 @@ argument-hint: <job> <the thing that might change>
 
 Use the practice-graph skill. Before anything changes, show what rests on this: $ARGUMENTS
 
-Find the job and the node, run `impact`, and group what it finds by type (decisions, documents, deliverables, actions), deepest consequences last. Read only. If the user then asks for the change, make it as the skill describes.
+Find the job and the node, run `impact`, and group what it finds by type (decisions, documents, deliverables, actions), deepest consequences last. Read only. A planning application is not a node and has no impact of its own: `get_planning_application` lists the conditions it imposed, and `impact` on a condition shows what rests on it. A drawing on the log is not a node: `get_drawing` gives a sheet's revisions and which is on the record; `impact` starts from that Source's id. A seat, a duty or a fee is not a node and has no impact of its own, but `impact` of a record item still lists the duties that arose from it and the fees its signatory signed. If the user then asks for the change, make it as the skill describes.

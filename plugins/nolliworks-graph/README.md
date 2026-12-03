@@ -36,6 +36,7 @@ Add a custom connector with the URL `https://nolliworks.com/mcp`. The skill can 
 |---|---|
 | `whoami` | You, and your practices |
 | `list_projects`, `search`, `list_nodes`, `list_edges`, `get_node` | Read the graph |
+| `get_item_history` | One item's history: each change, newest first, with what each field was and became, who changed it and when, and the source and quote an inbox card read it from. Read only: nothing is restored from it |
 | `describe_ontology` | The types, props, vocabularies and edges the database enforces |
 | `why`, `impact` | The reasons behind a node; what rests on it |
 | `stage_status` | Live stage, gate checks and findings |
@@ -43,6 +44,12 @@ Add a custom connector with the URL `https://nolliworks.com/mcp`. The skill can 
 | `hold_enquiry` | Put a lead on hold with why, or take it off |
 | `import_enquiries` | Bring leads across with the dates they really had, live or historic, with the stages they went through, their contacts and how they heard (owners and admins) |
 | `move_enquiry` | Move a lead to another stage; closing one takes a reason (lost, declined or cold) and a note |
+| `list_risks`, `get_risk`, `update_risk` | A job's risks and watchpoints (or the practice's, or those on one item); one risk with what it was noticed on, its owner, actions and history; move, score, review or add a step to one when you've said so |
+| `raise_risk` | Put a new risk on a job's register (a watchpoint, with the register off) when you've said so |
+| `list_planning_applications`, `get_planning_application` | A job's planning applications with their key dates (or the practice's still in play); one application with its conditions, discharges, extensions of time, issues and documents. Read only: applications are changed on the job's Planning page |
+| `list_drawings`, `get_drawing` | A job's drawing log, each sheet at its current revision, and its issue sheets; one sheet with every revision, the elements it shows and which revision is on the record, or one issue sheet with its drawings and distribution. Read only: drawings, issue sheets and what a sheet shows are changed on the job's Drawings page |
+| `list_team`, `get_appointment` | A job's team: its seats with who is appointed and the duties each holds; one seat with its candidates, links, duties, deliverables, tenders, record items and risks. Read only: the team is changed on the job's Team and Consultants pages |
+| `list_fees`, `get_fee` | A job's fees: tenders, stage fees and the brief's fee, with the stages each covers and who signed it. Needs the practice's fees switched on. Read only |
 | `list_inbox`, `add_source`, `propose`, `confirm_proposal`, `reject_proposal` | The inbox: what a model reads waits there for a person |
 | `create_node`, `update_node`, `create_edge`, `update_edge`, `close_edge`, `delete_node` | Write as you, when you've said so |
 

@@ -13,8 +13,15 @@ Worked sequences for the requests that come up most. Ids come from earlier calls
 
 1. `list_nodes` {type: "Assumption", project_id} → find the cost assumption.
 2. `impact` {project_id, node_id} → what rests on it.
-3. Report what would be affected, grouped by type (decisions, documents, deliverables).
+3. Report what would be affected, grouped by type (decisions, documents, deliverables). Impact on an element lists the drawings that show it (each sheet at its current revision, from the drawing log) and goes on from an issued one to what rests on it.
 4. Only if the user then says to change it: `update_node` {id, patch: {amount: {amount: 4100, currency: "GBP"}, as_at: "<date>", basis: "<basis>"}}. Check `describe_ontology` {node_type: "Assumption"} for the money shape first. If the new figure came from a source rather than the user, `add_source` and `propose` a `prop_update` instead.
+
+## "Who moved the sample panel's date on Kingsway, and from what?"
+
+1. `list_projects` {query: "Kingsway"} → project id; `search` {query: "sample panel"} → the Deliverable.
+2. `get_item_history` {id} → its changes, newest first.
+3. Answer from the change to `expected_on`: who made it and when, what it was and what it became, and, when an inbox value card made it, the source and its quote ("Ben moved it from 30 Nov to 14 Dec on 27 Nov, confirming the card read from *RE: brick slip system*: '…'"). Say so if it came through a connected app.
+4. If nothing in its history touches the date, say what the record shows: "No change to its expected date is recorded since item history began." Not that it was never moved. A quote given as withheld stays withheld: say why, as the tool does (its source is marked not to be sent to an AI reader, or can't be read here).
 
 ## "Here's the minutes from Tuesday's design team meeting, log them against Oakridge."
 

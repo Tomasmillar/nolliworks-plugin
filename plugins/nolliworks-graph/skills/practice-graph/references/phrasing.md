@@ -12,6 +12,11 @@ From `ontology/policy.yaml` (absence). The graph knows what's on the graph, not 
 | Recorded, unsettled | {subject} is recorded as {state}, and nothing on the job settles it. |
 | Rests on something replaced | {subject} rests on {source}, which has been superseded. |
 | Two records disagree | Two live records of {subject} disagree: {a} and {b}. |
+| No change in an item's history | No change to {field} on {subject} is recorded since item history began. |
+| A changed value | {person} changed {field} on {subject} from {was} to {now} on {date}. |
+| A change from an inbox card | …confirming the card read from {source}: "{quote}". |
+| A contact detail changed | {person} changed {subject}'s {field} on {date}; its earlier value isn't kept. |
+| Withheld from you | {source} is marked not to be sent to an AI reader, so its words aren't given here. |
 
 Say what you searched: the tools, node types and edges you looked through (e.g. "looked at the job's Deliverables and their satisfied_by links").
 
