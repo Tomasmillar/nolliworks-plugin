@@ -75,7 +75,7 @@ A planning condition is still a Constraint of kind `planning_condition` on the r
 | signed_off_by | Decision, Document, GateSignoff, Deliverable, Strategy → Person (one; director or manager only) |
 | attended | Person → Meeting |
 | authored_by / addressed_to | Source → Party (a seat a record is from or to is the team register's) |
-| recorded_by | Source, Decision, Action, Buildup → Person: written by the database from the actor props (proposed_by, confirmed_by…); don't write it yourself. Who marked a duty done is the duty's own |
+| recorded_by | Source, Decision, Action, Buildup → Person. Old links only: since step 2 who logged, did, proposed or confirmed something is the record's own prop (logged_by, done_by, proposed_by, confirmed_by…); nothing writes this link, and you can't. Who marked a duty done is the duty's own |
 
 ## Design and specification
 
