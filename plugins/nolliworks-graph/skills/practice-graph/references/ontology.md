@@ -1,16 +1,19 @@
 # The ontology, in brief
 
-The database is the authority. Call `describe_ontology` for the exact props, vocabularies and ends; this page says how the pieces fit, as of ontology 8.0.0.
+The database is the authority. Call `describe_ontology` for the exact props, vocabularies and ends; this page says how the pieces fit, as of ontology 9.0.0 (the last version: the ontology is frozen there, and the database is changed by hand-written migrations since).
 
 ## Scope: where a node lives
 
 | Scope | Means | Types |
 |---|---|---|
-| project | Belongs to one job. Create with `project_id`. | Action, Assumption, BriefItem, Decision, Deliverable, Element, GateSignoff, Outcome, Project, StageInstance, Strategy, WorkPackage, and every Source (Correspondence, Document, Meeting, Utterance) |
-| practice | Shared between one practice's jobs, never seen by another practice. Create with `organisation_id`, then tie it to a job with an edge. | Site, Person, Constraint, Buildup |
-| shared | A practice's own row or a platform-wide one (policy, authorities). Practices can't create global rows. | Organisation, Requirement |
+| project | Belongs to one job. Create with `project_id`. | Action, Assumption, Decision, Deliverable, Element, GateSignoff, Outcome, Project, StageInstance, Strategy, and every Source (Correspondence, Document, Meeting, Utterance) |
+| practice | Shared between one practice's jobs, never seen by another practice. Create with `organisation_id`, then tie it to a job with an edge. | Site, Person, Organisation, Constraint, Buildup |
 
-Abstract types (you can't create them, but edges use them as shorthand): **Source** (Correspondence, Document, Meeting, Utterance), **Obligation** (Constraint, Requirement, BriefItem), **Party** (Person, Organisation).
+Every node is a practice's own: there is no platform-wide directory. A council, planning authority or statutory consultee is the practice's own Organisation, like any other party.
+
+Abstract types (you can't create them, but edges use them as shorthand): **Source** (Correspondence, Document, Meeting, Utterance), **Obligation** (Constraint), **Party** (Person, Organisation).
+
+A person's or organisation's name, an email or a ref can be corrected with `update_node`: only the machine keys are fixed (`describe_ontology` flags them `immutable`), and the item's history keeps the earlier value.
 
 A project's id is also its Project node's id and the `project_id` every node on it carries.
 
@@ -20,7 +23,7 @@ Some of a practice's paperwork is kept in registers of its own, not as nodes: `d
 
 - **Leads** (enquiries): a lead is a project in state `prospect` with its funnel stage. Read and moved with `enquiry_pipeline`, `move_enquiry`, `hold_enquiry` and `import_enquiries`.
 - **The value ledger**: what the practice did for the client on a job. Kept on the job's Value ledger page in the app; no tool reads or writes it.
-- **Risks** (ontology 5.0.0): a job's watchpoints and its risk register are one list. A risk has a number (R-001), a state (flagged, monitoring, resolved, dismissed), a severity and a category; with the register, scores for likelihood and impact now and after the response, a response, an owner, review dates and actions. What it was noticed on is a deliverable, an element, a site, a work package, an action, a seat on the team, a duty, a stage or a planning application; a seat can own it. Read with `list_risks` and `get_risk`; raised with `raise_risk`; moved on, edited, reviewed or given an action with `update_risk`. Never model a risk as a node.
+- **Risks** (ontology 5.0.0): a job's watchpoints and its risk register are one list. A risk has a number (R-001), a state (flagged, monitoring, resolved, dismissed), a severity and a category; with the register, scores for likelihood and impact now and after the response, a response, an owner, review dates and actions. What it was noticed on is a deliverable, an element, a site, an action, a seat on the team, a duty, a stage or a planning application; a seat can own it. Read with `list_risks` and `get_risk`; raised with `raise_risk`; moved on, edited, reviewed or given an action with `update_risk`. Never model a risk as a node.
 
 - **Planning applications** (ontology 6.0.0): a job's applications to the planning authority are its planning register. An application has its references, its dates, its decision and any appeal; its status (preparing, submitted, under consideration, decided, withdrawn) is read from its dates. Read with `list_planning_applications` and `get_planning_application`, with the practice's planning switched on; written only on the job's Planning page in the app, which files the decision notice (a Document) and the Outcome with the decision. What it replaces, its notices and Outcomes, the conditions it imposed and those it deals with or discharged are the register's, not edges. Never model an application as a node.
 
@@ -40,13 +43,12 @@ A planning condition is still a Constraint of kind `planning_condition` on the r
 | sourced_from | Obligation, Deliverable, Assumption, Strategy, Decision → Source | "on the evidence of". **Needs a source.** A planning condition comes from its decision notice. |
 | assumes | Decision, Document, Strategy → Assumption | "rests on" |
 | addresses | Decision, Strategy, Deliverable, Document → Obligation | "deals with". A discharge of conditions, a section 73 variation or a non-material amendment dealing with a planning condition is on the planning register, not an edge. |
-| supersedes | new → old, same kind (Decision, Strategy, Assumption, Document, Requirement, Action) | "replaces". At most one each way. |
+| supersedes | new → old, same kind (Decision, Strategy, Assumption, Document, Action) | "replaces". At most one each way. |
 | depends_on | Action, Deliverable → Action, Deliverable, Decision | "waits on" |
 | blocks | Deliverable, Action, Decision → StageInstance, GateSignoff, Decision, Deliverable | "holds up" |
-| applies_to | Document, Deliverable, Strategy, Action, Correspondence, Meeting, Utterance → Site, Project, WorkPackage, StageInstance, Element, Deliverable, Action | "about". What is about a seat or a duty is the team register's. |
+| applies_to | Document, Deliverable, Strategy, Action, Correspondence, Meeting, Utterance → Site, Project, StageInstance, Element, Deliverable, Action | "about". What is about a seat or a duty is the team register's. |
 | constrained_by | Site, Project, Element → Obligation | "bound by". **Needs a source.** Constraints are read from the Site. |
 | satisfied_by | Deliverable → Document (an issue sheet that discharged it is a Document of kind issue_sheet) | "received as". **Needs a source.** At most one. |
-| satisfies | Document, Element → Requirement | "meets". **Needs a source.** |
 | resulted_in | Project, Decision, Strategy → Outcome | "led to". **Needs a source.** A decision on a planning application leads to the permission or refusal, from the job. |
 
 ## When and where
@@ -58,16 +60,16 @@ A planning condition is still a Constraint of kind `planning_condition` on the r
 | produced_during | Document, Deliverable → StageInstance (one) |
 | captured_during | Document, Utterance → Meeting (one) |
 | minuted_in | Meeting → Document (one) |
-| has_stage / follows | Project, WorkPackage → StageInstance / StageInstance → previous StageInstance |
+| has_stage / follows | Project → StageInstance / StageInstance → previous StageInstance |
 | required_by | Deliverable → StageInstance |
 | concerns | Project → Site |
-| part_of | WorkPackage, Site, Deliverable, Action → parent of the same family (one) |
+| part_of | Site, Deliverable, Action → parent of the same family, or the Project (one) |
 
 ## People and responsibility
 
 | Edge | From → To |
 |---|---|
-| engaged_on | Party → Project, WorkPackage (the role is a prop on the edge; director or manager only) |
+| engaged_on | Party → Project (the role is a prop on the edge; director or manager only) |
 | client_of | Person, Organisation → Project |
 | member_of | Person → Organisation (one) |
 | responsible_for | Party → Deliverable, Action, Document, Site, Decision, Element (a seat that owns one is the team register's) |
@@ -90,5 +92,5 @@ A planning condition is still a Constraint of kind `planning_condition` on the r
 
 - **status**: `confirmed` (a person vouched for it), `stated` (on someone's word), `inferred` (inbox only, never counts), `retired` (closed).
 - **valid_from / valid_to**: world time, when the fact held. **recorded_at**: when it was typed in. `why` with `as_of` reads the record as at a date.
-- **Cardinality "one"** (`at_most_one`): a second live edge isn't refused; it becomes a contradiction finding. Close the old edge first when replacing.
-- Edges may not cross jobs unless the type allows it (concerns, constrained_by, engaged_on, client_of, member_of, attended, authored_by, addressed_to, addresses, satisfies, reused_from, administered_by, recorded_by).
+- **Cardinality "one"** (`at_most_one`): a second live edge is refused; close the old edge first when replacing.
+- Edges may not cross jobs unless the type allows it (concerns, constrained_by, engaged_on, client_of, member_of, attended, authored_by, addressed_to, addresses, reused_from, administered_by, recorded_by).
