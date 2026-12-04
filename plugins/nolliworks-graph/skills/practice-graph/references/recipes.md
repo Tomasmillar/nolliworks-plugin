@@ -7,7 +7,7 @@ Worked sequences for the requests that come up most. Ids come from earlier calls
 1. `list_projects` {query: "Kingsway"} → project id.
 2. `search` {query: "blue roof"} → the Strategy or Decision.
 3. `why` {project_id, node_id}.
-4. Answer as a chain, nearest reason first: each step's label, the edge in words ("because of", "rests on", "on the evidence of"), the quote and its source, and whether it's confirmed or stated. End with any step that has no source ("…is recorded, but nothing on the job says where it came from").
+4. Answer as a chain, nearest reason first: each step's `node_label`, the link in its `wording` ("because of", "rests on", "on the evidence of"), the `quote` and its source (`source_id`), and whether it's confirmed (`on_record` true) or stated, and how it came (`via`). A step with `on_job` false is a practice item (a site, a person) not on this job: say so. A quote that comes back withheld stays withheld. End with any step that has no source ("…is recorded, but nothing on the job says where it came from").
 
 ## "If the build cost goes to £4,100/m², what does that touch?"
 
@@ -39,14 +39,14 @@ Worked sequences for the requests that come up most. Ids come from earlier calls
 ## "Ben confirmed by phone that the CCTV survey came in, it's the PDF we filed yesterday."
 
 1. Find the Deliverable (`list_nodes` {type: "Deliverable", project_id}) and the Document (`search`).
-2. The user is telling you in terms, so write directly: `create_edge` {type: "satisfied_by", from_id: deliverable, to_id: document, source_node_id: document, snippet: "<what identifies it>", status: "confirmed", valid_from: "<date received>"}.
+2. The user is telling you in terms, so write directly: `create_edge` {type: "satisfied_by", from_id: deliverable, to_id: document, source_node_id: document, snippet: "<what identifies it>", valid_from: "<date received>"}. It is written stated, on their word (`via` assistant); `status: "confirmed"` is refused. Tell them so: the stage gate counts the deliverable received only on a confirmed link, so until a person confirms it the gate still waits on it.
 3. If you also want the call on the record: `add_source` {kind: "call", …} first and use it as the `source_node_id`.
 
 ## "That decision was replaced, D-041 now says timber frame."
 
 1. `get_node` on D-041 → its kind, the stage, what it rests on.
 2. `impact` on D-041 → tell the user what rests on it.
-3. With the user's go-ahead: `create_node` {type: "Decision", project_id, props: {title, statement, kind, decided_on, state: "live"}}, then `create_edge` {type: "supersedes", from_id: new, to_id: D-041, status: "confirmed"} and `caused_by` to whatever led to the change (a source or the user's account of it).
+3. With the user's go-ahead: `create_node` {type: "Decision", project_id, props: {title, statement, kind, decided_on, state: "live"}}, then `create_edge` {type: "supersedes", from_id: new, to_id: D-041} (stated, on the user's word) and `caused_by` to whatever led to the change (a source or the user's account of it).
 4. The database marks D-041 superseded and closes its live edges except the historical ones. Say so.
 
 ## "Link the noise survey to the Kingsway site as a constraint."
