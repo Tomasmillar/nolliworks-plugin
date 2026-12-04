@@ -38,7 +38,7 @@ Worked sequences for the requests that come up most. Ids come from earlier calls
 
 ## "Ben confirmed by phone that the CCTV survey came in, it's the PDF we filed yesterday."
 
-1. Find the Deliverable (`list_nodes` {type: "Deliverable", project_id}) and the Document (`search`).
+1. Find the Deliverable (`list_nodes` {type: "Deliverable", project_id}) and the filed Source (`search`).
 2. The user is telling you in terms, so write directly: `create_edge` {type: "satisfied_by", from_id: deliverable, to_id: document, source_node_id: document, snippet: "<what identifies it>", valid_from: "<date received>"}. It is written stated, on their word (`via` assistant); `status: "confirmed"` is refused. Tell them so: the stage gate counts the deliverable received only on a confirmed link, so until a person confirms it the gate still waits on it.
 3. If you also want the call on the record: `add_source` {kind: "call", …} first and use it as the `source_node_id`.
 
