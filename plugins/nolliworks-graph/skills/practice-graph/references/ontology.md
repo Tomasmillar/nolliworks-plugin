@@ -78,7 +78,7 @@ A planning condition is still a Constraint of kind `planning_condition` on the r
 | owes | Party → Deliverable (a seat that owes one is the team register's) |
 | signed_off_by | Decision, Source, GateSignoff, Deliverable, Strategy → Person (one; director or manager only) |
 | attended | Person → Meeting |
-| authored_by / addressed_to | Source, Meeting → Party (a seat a record is from or to is the team register's) |
+| authored_by / addressed_to | Source, Meeting → Party, or a seat on the team, or a typed name and email. Who a Source is from and to (from, to, cc, bcc; attendee on a Meeting) is kept with the Source, not as a link: give it with `add_source`'s `from`, `to` and `cc`, read it from `get_node`: a Person or Organisation as an `authored_by` / `addressed_to` line, a seat under `registers` (wrote / received; `get_appointment` lists it too), a typed name and email under its `parties`. `create_edge`, `update_edge` and `close_edge` refuse the two kinds; `list_edges` and `describe_ontology` still read them |
 | recorded_by | Source, Meeting, Decision, Action, Buildup → Person. Old links only: since step 2 who logged, did, proposed or confirmed something is the record's own prop (logged_by, done_by, proposed_by, confirmed_by…); nothing writes this link, and you can't. Who marked a duty done is the duty's own |
 
 ## Design and specification
@@ -95,4 +95,4 @@ A planning condition is still a Constraint of kind `planning_condition` on the r
 - **status**: `confirmed` (a person vouched for it), `stated` (on someone's word), `inferred` (inbox only, never counts), `retired` (closed).
 - **valid_from / valid_to**: world time, when the fact held. **recorded_at**: when it was typed in. `why` with `as_of` reads the record as at a date.
 - **Cardinality "one"** (`at_most_one`): a second live edge is refused; close the old edge first when replacing.
-- Edges may not cross jobs unless the type allows it (concerns, constrained_by, engaged_on, client_of, member_of, attended, authored_by, addressed_to, addresses, reused_from, administered_by, recorded_by).
+- Edges may not cross jobs unless the type allows it (concerns, constrained_by, engaged_on, client_of, member_of, attended, addresses, reused_from, administered_by, recorded_by). Who a Source is from and to may be a party of any job of the practice, but a seat must be on the Source's own job.
